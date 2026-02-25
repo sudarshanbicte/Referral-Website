@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ReferralHub - Your ultimate source for high-paying referrals like Honeygain and handpicked Daraz products." />
+  <title>ReferralHub | Passive Income & Premium Deals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-glow: rgba(99,102,241,0.5);
+      --secondary: #a855f7;
+      --secondary-glow: rgba(168,85,247,0.5);
+      --accent: #f43f5e;
+      --background: #0f172a;
+      --surface: rgba(30,41,59,0.7);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --glass-border: rgba(255,255,255,0.08);
+      --glass-bg: rgba(15,23,42,0.75);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--background);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1,h2,h3,h4 { font-family: 'Outfit', sans-serif; }
+
+    /* Background Stars */
+    body::before {
+      content:'';
+      position: fixed;
+      top:0; left:0; width:100%; height:100%;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(99,102,241,0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(168,85,247,0.12) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      max-width: 100%;
+      background: rgba(15,23,42,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+      border-radius: 0;
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    }
+    .logo { display:flex; align-items:center; gap:0.5rem; cursor:pointer; text-decoration:none; color:inherit; }
+    .logo-icon { color: var(--primary); font-size:1.5rem; }
+    .logo-text { font-size:1.25rem; font-weight:700; font-family:'Outfit',sans-serif; }
+    .logo-accent { background:linear-gradient(135deg,var(--primary),var(--secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .nav-links { display:flex; gap:0.5rem; align-items:center; }
+    .nav-btn {
+      background: none; border: none; color: var(--text-muted);
+      cursor: pointer; font-weight:600; font-size:0.9rem;
+      padding: 0.5rem 1rem; border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover, .nav-btn.active { color: var(--primary); background:rgba(99,102,241,0.1); }
+    .hamburger { display:none; background:none; border:none; color:white; cursor:pointer; font-size:1.5rem; }
+
+    /* Gradient Text & Button */
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .gradient-btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none; padding: 0.85rem 2rem; border-radius: 12px;
+      color: white; font-weight: 700; cursor: pointer;
+      transition: all 0.3s ease; display:inline-flex; align-items:center; gap:0.5rem;
+      text-decoration: none; font-size: 1rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      box-shadow: 0 4px 20px var(--primary-glow);
+    }
+    .gradient-btn:hover { filter:brightness(1.15); transform:translateY(-2px); box-shadow: 0 8px 30px var(--primary-glow); }
+
+    /* Glass Card */
+    .glass {
+      background: rgba(20,30,55,0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+    .glass:hover { border-color: rgba(99,102,241,0.4); box-shadow: 0 0 30px rgba(99,102,241,0.15); }
+
+    /* Container */
+    .container { max-width:1200px; margin:0 auto; padding:0 1.5rem; position:relative; z-index:1; }
+
+    /* Pages */
+    .page { display:none; animation: fadeIn 0.4s ease; }
+    .page.active { display:block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+    /* HERO */
+    .hero {
+      padding: 9rem 1.5rem 5rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -1px;
+    }
+    .hero p { color: var(--text-muted); max-width:600px; margin:0 auto 2.5rem; font-size:1.15rem; }
+    .hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .btn-outline {
+      border: 1px solid var(--glass-border); padding: 0.85rem 2rem;
+      border-radius: 12px; color: var(--text-main); background:rgba(255,255,255,0.05);
+      cursor: pointer; font-weight:600; font-size:1rem;
+      font-family:'Plus Jakarta Sans',sans-serif; transition: all 0.3s ease;
+    }
+    .btn-outline:hover { border-color: var(--primary); background:rgba(99,102,241,0.1); }
+
+    /* Stats */
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1.5rem; margin:4rem 0; }
+    .stat-card { padding:1.5rem; text-align:center; }
+    .stat-num { font-size:2.5rem; font-weight:800; font-family:'Outfit',sans-serif; }
+    .stat-num.purple { background:linear-gradient(135deg,var(--primary),var(--secondary)); -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text; }
+    .stat-label { color:var(--text-muted); font-size:0.9rem; margin-top:0.25rem; }
+
+    /* Referral Section */
+    .referral-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:2rem; align-items:center; }
+    .promo-box {
+      background:rgba(0,0,0,0.35); padding:1rem 1.25rem;
+      border-radius:12px; display:flex; justify-content:space-between;
+      align-items:center; border:1px dashed rgba(99,102,241,0.5);
+      margin-top:1.5rem;
+    }
+    .promo-code { font-size:1.3rem; color:var(--primary); font-weight:800; font-family:monospace; letter-spacing:2px; }
+    .copy-btn {
+      background:rgba(99,102,241,0.2); border:1px solid var(--primary);
+      color:var(--primary); padding:0.4rem 1rem; border-radius:8px;
+      cursor:pointer; font-weight:600; font-size:0.85rem; transition:all 0.2s;
+    }
+    .copy-btn:hover { background:var(--primary); color:white; }
+    .bonus-badge {
+      position:absolute; bottom:-10px; right:-10px;
+      background:linear-gradient(135deg,#a855f7,#ec4899);
+      padding:0.75rem 1.25rem; border-radius:12px;
+      font-weight:800; font-size:0.9rem;
+      box-shadow: 0 5px 20px rgba(168,85,247,0.5);
+    }
+    .referral-img-wrap { position:relative; overflow:visible; }
+    .referral-img-wrap img { width:100%; border-radius:16px; box-shadow:0 10px 40px rgba(0,0,0,0.5); }
+
+    /* Products */
+    .section-header { margin-bottom:3rem; }
+    .section-header h2 { font-size:clamp(1.8rem,4vw,2.5rem); margin-bottom:0.5rem; font-weight:800; }
+    .badge { display:inline-block; padding:0.25rem 0.75rem; border-radius:20px; font-size:0.75rem; font-weight:700; color:white; }
+    .badge-daraz { background:#f36d21; }
+    .badge-commission { background:var(--primary); }
+    .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:2rem; }
+    .product-card { padding:0; cursor:default; overflow:hidden; }
+    .product-img-wrap { position:relative; overflow:hidden; border-radius:16px 16px 0 0; margin-bottom:0; }
+    .product-img-wrap img { width:100%; height:230px; object-fit:cover; transition:transform 0.5s ease; }
+    .product-card:hover .product-img-wrap img { transform:scale(1.08); }
+    .product-badge { position:absolute; top:10px; right:10px; }
+    .product-discount { position:absolute; top:10px; left:10px; background:#ef4444; color:white; padding:0.25rem 0.6rem; border-radius:8px; font-size:0.75rem; font-weight:800; }
+    .product-body { padding:1.25rem; }
+    .product-platform { display:flex; align-items:center; gap:0.4rem; margin-bottom:0.6rem; }
+    .product-title { font-size:1.05rem; font-weight:700; margin-bottom:0.5rem; line-height:1.4; }
+    .product-desc { color:var(--text-muted); font-size:0.85rem; margin-bottom:1rem; line-height:1.6; }
+    .product-stars { color:#f59e0b; font-size:0.85rem; margin-bottom:0.75rem; }
+    .product-footer { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--glass-border); padding-top:1rem; }
+    .product-price { font-size:1.3rem; font-weight:800; color:var(--primary); }
+    .product-orig-price { font-size:0.8rem; color:var(--text-muted); text-decoration:line-through; }
+    .buy-btn {
+      background:linear-gradient(135deg,#f36d21,#f59e0b);
+      border:none; padding:0.55rem 1.25rem; border-radius:10px;
+      color:white; font-weight:700; cursor:pointer; font-size:0.85rem;
+      transition:all 0.2s; text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem;
+    }
+    .buy-btn:hover { filter:brightness(1.15); transform:translateY(-2px); box-shadow:0 6px 20px rgba(243,109,33,0.4); }
+
+    /* Features */
+    .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
+    .feature-card { padding:2rem; text-align:center; }
+    .feature-icon { font-size:2.5rem; margin-bottom:1.25rem; display:block; }
+    .feature-card h3 { font-size:1.2rem; margin-bottom:0.75rem; }
+    .feature-card p { color:var(--text-muted); font-size:0.95rem; }
+
+    /* Section spacing */
+    .section { padding:5rem 0; }
+    .section-title { font-size:clamp(2rem,5vw,3rem); font-weight:800; letter-spacing:-0.5px; }
+
+    /* About */
+    .about-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+    .about-card { padding:2.5rem 2rem; }
+    .about-icon { font-size:2rem; margin-bottom:1rem; display:block; }
+    .timeline { margin-top:4rem; }
+    .timeline-item { display:flex; gap:1.5rem; margin-bottom:2rem; align-items:flex-start; }
+    .timeline-dot { width:12px; height:12px; background:var(--primary); border-radius:50%; margin-top:6px; flex-shrink:0; box-shadow:0 0 10px var(--primary-glow); }
+    .timeline-line { width:2px; background:rgba(99,102,241,0.3); flex-shrink:0; }
+
+    /* Contact */
+    .contact-grid { display:grid; grid-template-columns:1.5fr 1fr; gap:3rem; align-items:start; }
+    @media(max-width:768px) { .contact-grid { grid-template-columns:1fr; } }
+    .contact-form { padding:2.5rem; }
+    .form-group { margin-bottom:1.5rem; }
+    .form-group label { display:block; margin-bottom:0.5rem; font-size:0.9rem; color:var(--text-muted); font-weight:500; }
+    .form-group input, .form-group textarea, .form-group select {
+      width:100%; padding:0.85rem 1rem;
+      background:rgba(255,255,255,0.05); border:1px solid var(--glass-border);
+      border-radius:10px; color:white; font-size:0.95rem;
+      font-family:'Plus Jakarta Sans',sans-serif; transition:border 0.2s;
+      outline:none;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color:var(--primary); background:rgba(99,102,241,0.05); }
+    .form-group textarea { resize:vertical; min-height:120px; }
+    .contact-info-card { padding:1.5rem; margin-bottom:1rem; display:flex; align-items:center; gap:1rem; }
+    .contact-icon-wrap { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+
+    /* Legal Pages */
+    .legal-content { padding:3rem; line-height:2; }
+    .legal-content h3 { font-size:1.3rem; margin-top:2.5rem; margin-bottom:0.75rem; color:var(--primary); }
+    .legal-content h3:first-child { margin-top:0; }
+    .legal-content p { color:var(--text-muted); }
+
+    /* Cookie Banner */
+    #cookie-banner {
+      position:fixed; bottom:1.5rem; left:1.5rem; right:1.5rem; max-width:700px;
+      margin: 0 auto; z-index:9999;
+      padding:1.25rem 1.5rem; display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+    }
+    #cookie-banner p { color:var(--text-muted); font-size:0.9rem; flex:1; min-width:200px; }
+    #cookie-banner .accept-btn {
+      background:var(--primary); border:none; padding:0.6rem 1.5rem;
+      border-radius:8px; color:white; cursor:pointer; font-weight:700; font-size:0.9rem; white-space:nowrap;
+    }
+    #cookie-banner .decline-btn {
+      background:transparent; border:1px solid var(--glass-border); padding:0.6rem 1rem;
+      border-radius:8px; color:var(--text-muted); cursor:pointer; font-weight:600; font-size:0.9rem; white-space:nowrap;
+    }
+
+    /* Footer */
+    footer {
+      background:rgba(10,15,30,0.95); border-top:1px solid var(--glass-border);
+      padding:4rem 1.5rem 2rem; margin-top:auto; position:relative; z-index:1;
+    }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; margin-bottom:3rem; }
+    @media(max-width:768px) { .footer-grid { grid-template-columns:1fr; gap:2rem; } }
+    .footer-links { list-style:none; display:flex; flex-direction:column; gap:0.6rem; }
+    .footer-links li { color:var(--text-muted); cursor:pointer; font-size:0.9rem; transition:color 0.2s; }
+    .footer-links li:hover { color:var(--primary); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.05); padding-top:1.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+    .footer-bottom p { color:var(--text-muted); font-size:0.85rem; }
+    .social-links { display:flex; gap:0.75rem; }
+    .social-btn { width:38px; height:38px; border-radius:10px; border:1px solid var(--glass-border); display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-muted); font-size:0.9rem; transition:all 0.2s; text-decoration:none; }
+    .social-btn:hover { border-color:var(--primary); color:var(--primary); background:rgba(99,102,241,0.1); }
+
+    /* Success message */
+    .success-box { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); border-radius:12px; padding:1.5rem; text-align:center; }
+    .success-box h4 { color:#10b981; margin-bottom:0.5rem; }
+
+    /* Responsive */
+    @media(max-width:768px) {
+      .nav-links { display:none; }
+      .hamburger { display:block; }
+      .nav-links.open { display:flex; flex-direction:column; position:absolute; top:70px; left:0; right:0; background:rgba(15,23,42,0.98); border-radius:16px; padding:1rem; border:1px solid var(--glass-border); }
+      .section { padding:3rem 0; }
+    }
+
+    /* Scroll helper */
+    main { padding-top: 0; }
+
+    input::placeholder, textarea::placeholder { color: rgba(148,163,184,0.5); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="logo" onclick="showPage('home')">
+    <span class="logo-icon">⚡</span>
+    <span class="logo-text">Referral<span class="logo-accent">Hub</span></span>
+  </a>
+  <div class="nav-links" id="nav-links">
+    <button class="nav-btn active" id="nav-home" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" id="nav-about" onclick="showPage('about')">About</button>
+    <button class="nav-btn" id="nav-contact" onclick="showPage('contact')">Contact</button>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">☰</button>
+</nav>
+
+<main>
+
+  <!-- ===== HOME PAGE ===== -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero -->
+    <section class="hero">
+      <p style="color:var(--primary); font-weight:600; margin-bottom:1rem; font-size:0.9rem; letter-spacing:2px; text-transform:uppercase;">🚀 The Smart Earner's Platform</p>
+      <h1>Maximize Your <span class="gradient-text">Earnings</span><br />with Best Referrals</h1>
+      <p>Discover handpicked premium products and referral opportunities that actually pay. Join the community today and earn passively.</p>
+      <div class="hero-btns">
+        <button class="gradient-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+          🛍️ Explore Deals
+        </button>
+        <button class="btn-outline" onclick="showPage('about')">Learn More →</button>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="container">
+      <div class="stats">
+        <div class="glass stat-card">
+          <div class="stat-num purple">$3</div>
+          <div class="stat-label">Honeygain Signup Bonus</div>
+        </div>
+        <div class="glass stat-card">
+          <div class="stat-num purple">100+</div>
+          <div class="stat-label">Active Members</div>
+        </div>
+        <div class="glass stat-card">
+          <div class="stat-num purple">200+</div>
+          <div class="stat-label">Verified Deals</div>
+        </div>
+        <div class="glass stat-card">
+          <div class="stat-num purple">100%</div>
+          <div class="stat-label">Secure & Trusted</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Referral Section -->
+    <section class="section" id="honeygain">
+      <div class="container">
+        <div class="glass" style="padding:2.5rem;">
+          <div class="referral-grid">
+            <div>
+              <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
+                <div style="background:var(--primary); padding:0.6rem; border-radius:12px; font-size:1.3rem;">📈</div>
+                <h2 style="font-size:1.75rem; font-weight:800;">Honeygain Referral</h2>
+              </div>
+              <p style="color:var(--text-muted); font-size:1.05rem; line-height:1.8;">
+                Earn passive income by simply sharing your idle internet bandwidth. 
+                Use our exclusive promo code and get an instant <strong style="color:var(--secondary);">$3 bonus</strong> added to your account!
+              </p>
+              <div class="promo-box">
+                <span class="promo-code" id="promo-display">WORKF3EAA6</span>
+                <button class="copy-btn" onclick="copyCode()">📋 Copy</button>
+              </div>
+              <a href="https://join.honeygain.com/WORKF3EAA6" target="_blank" class="gradient-btn" style="margin-top:1.5rem; display:inline-flex;">
+                Join Honeygain →
+              </a>
+            </div>
+            <div class="referral-img-wrap">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600" alt="Earnings graph" />
+              <div class="bonus-badge">🎁 $3 BONUS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-header" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <p style="color:#f36d21; font-weight:700; font-size:0.85rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:0.5rem;">🛍️ Daraz Commission Deals</p>
+            <h2 class="section-title">My Top <span class="gradient-text">Recommended</span> Products</h2>
+            <p style="color:var(--text-muted); margin-top:0.5rem;">Click any product to shop on Daraz — I earn a small commission at no extra cost to you.</p>
+          </div>
+          <div class="glass" style="padding:0.75rem 1.25rem; display:flex; align-items:center; gap:0.5rem; border-radius:12px;">
+            <span style="font-size:1.2rem;">🏷️</span>
+            <div>
+              <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">Commission Platform</p>
+              <p style="font-weight:700; font-size:0.9rem; margin:0; color:#f36d21;">Daraz.pk</p>
+            </div>
+          </div>
+        </div>
+        <div class="products-grid">
+
+          <!-- PRODUCT 1 -->
+          <div class="glass product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=500" alt="Wireless Headphones" />
+              <span class="product-discount">-20% OFF</span>
+              <span class="badge badge-daraz product-badge">Daraz</span>
+            </div>
+            <div class="product-body">
+              <div class="product-platform">
+                <span style="font-size:0.75rem; color:#f36d21; font-weight:700;">🛒 Daraz Exclusive</span>
+              </div>
+              <div class="product-title">Wireless Noise-Cancelling Headphones</div>
+              <div class="product-desc">Premium over-ear headphones with 30hr battery, deep bass, and crystal-clear call quality. Perfect for work, travel & casual listening.</div>
+              <div class="product-stars">★★★★★ <span style="color:var(--text-muted);">4.8 (2.3k reviews)</span></div>
+              <div class="product-footer">
+                <div>
+                  <div class="product-orig-price">Rs. 8,500</div>
+                  <div class="product-price">Rs. 6,799</div>
+                </div>
+                <a href="#" class="buy-btn" target="_blank">Shop on Daraz ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUCT 2 -->
+          <div class="glass product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=500" alt="Smart Watch" />
+              <span class="product-discount">-35% OFF</span>
+              <span class="badge badge-daraz product-badge">Daraz</span>
+            </div>
+            <div class="product-body">
+              <div class="product-platform">
+                <span style="font-size:0.75rem; color:#f36d21; font-weight:700;">🛒 Daraz Exclusive</span>
+              </div>
+              <div class="product-title">Smart Watch Pro — Health & Fitness Tracker</div>
+              <div class="product-desc">Tracks heart rate, steps, sleep, blood oxygen & more. Waterproof IP68, 7-day battery life, and compatible with Android & iOS.</div>
+              <div class="product-stars">★★★★★ <span style="color:var(--text-muted);">4.7 (1.8k reviews)</span></div>
+              <div class="product-footer">
+                <div>
+                  <div class="product-orig-price">Rs. 12,000</div>
+                  <div class="product-price">Rs. 7,800</div>
+                </div>
+                <a href="#" class="buy-btn" target="_blank">Shop on Daraz ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUCT 3 -->
+          <div class="glass product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&q=80&w=500" alt="Laptop Stand" />
+              <span class="product-discount">-15% OFF</span>
+              <span class="badge badge-daraz product-badge">Daraz</span>
+            </div>
+            <div class="product-body">
+              <div class="product-platform">
+                <span style="font-size:0.75rem; color:#f36d21; font-weight:700;">🛒 Daraz Exclusive</span>
+              </div>
+              <div class="product-title">Ergonomic Laptop Stand — Adjustable Aluminum</div>
+              <div class="product-desc">Premium aluminum build, foldable & portable. Compatible with all laptops 10–17". Reduces neck strain and improves posture while working.</div>
+              <div class="product-stars">★★★★☆ <span style="color:var(--text-muted);">4.5 (950 reviews)</span></div>
+              <div class="product-footer">
+                <div>
+                  <div class="product-orig-price">Rs. 4,200</div>
+                  <div class="product-price">Rs. 3,570</div>
+                </div>
+                <a href="#" class="buy-btn" target="_blank">Shop on Daraz ↗</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <p style="text-align:center; color:var(--text-muted); margin-top:2rem; font-size:0.85rem;">⚠️ Affiliate Disclosure: Links above are affiliate links. Prices may vary on Daraz.</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+      <div class="container">
+        <div style="text-align:center; margin-bottom:3rem;">
+          <h2 class="section-title">Why Choose <span class="gradient-text">ReferralHub?</span></h2>
+        </div>
+        <div class="features-grid">
+          <div class="glass feature-card">
+            <span class="feature-icon">🛡️</span>
+            <h3>Verified Deals</h3>
+            <p>Every product and referral link is manually verified for legitimacy and security.</p>
+          </div>
+          <div class="glass feature-card">
+            <span class="feature-icon">💳</span>
+            <h3>Secure Payouts</h3>
+            <p>Honeygain and partner services offer guaranteed, on-time payouts worldwide.</p>
+          </div>
+          <div class="glass feature-card">
+            <span class="feature-icon">🛍️</span>
+            <h3>Daraz Exclusive</h3>
+            <p>Get exclusive discounts through our special affiliate partnership links.</p>
+          </div>
+          <div class="glass feature-card">
+            <span class="feature-icon">📊</span>
+            <h3>Track Earnings</h3>
+            <p>Monitor your passive income and commissions from a single dashboard.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== ABOUT PAGE ===== -->
+  <div id="page-about" class="page">
+    <section class="section">
+      <div class="container">
+        <div style="text-align:center; margin-bottom:4rem;">
+          <h1 class="section-title">About <span class="gradient-text">ReferralHub</span></h1>
+          <p style="color:var(--text-muted); max-width:700px; margin:0 auto; font-size:1.1rem;">
+            We bridge the gap between premium products and smart earners. Our mission is to provide the community with verified, high-paying referral opportunities and handpicked tech deals.
+          </p>
+        </div>
+        <div class="about-grid">
+          <div class="glass about-card">
+            <span class="about-icon">👥</span>
+            <h3>Our Community</h3>
+            <p style="color:var(--text-muted);">Join over 10,000+ smart earners who use our platform to discover passive income opportunities like Honeygain and exclusive Daraz affiliate deals.</p>
+          </div>
+          <div class="glass about-card">
+            <span class="about-icon">🎯</span>
+            <h3>Our Mission</h3>
+            <p style="color:var(--text-muted);">To become the #1 trusted source for affiliate products and referral links, ensuring every deal is 100% verified, tested and secure.</p>
+          </div>
+          <div class="glass about-card">
+            <span class="about-icon">🚀</span>
+            <h3>Our Vision</h3>
+            <p style="color:var(--text-muted);">Expanding into a full-scale ecosystem where users can track their earnings and get direct support for all featured referral platforms.</p>
+          </div>
+        </div>
+
+        <div class="glass" style="padding:3rem; margin-top:4rem; text-align:center;">
+          <h2 style="font-size:2rem; margin-bottom:1rem;">Why <span class="gradient-text">Choose Us?</span></h2>
+          <p style="color:var(--text-muted); max-width:700px; margin:0 auto 2rem;">
+            Unlike generic coupon sites, we manually test every link and product. We only promote services that we personally use and trust. No spam, no fake deals — ever.
+          </p>
+          <button class="gradient-btn" onclick="showPage('contact')">📩 Get in Touch</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== CONTACT PAGE ===== -->
+  <div id="page-contact" class="page">
+    <section class="section">
+      <div class="container">
+        <div style="text-align:center; margin-bottom:4rem;">
+          <h1 class="section-title">Get in <span class="gradient-text">Touch</span></h1>
+          <p style="color:var(--text-muted);">Have questions about a referral or a product? We're here to help 24/7.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="glass contact-form">
+            <h3 style="margin-bottom:1.5rem;">Send us a Message</h3>
+            <div id="contact-form-wrap">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" id="c-name" placeholder="John Doe" />
+              </div>
+              <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="c-email" placeholder="john@example.com" />
+              </div>
+              <div class="form-group">
+                <label>Topic</label>
+                <select id="c-topic">
+                  <option value="">Select a topic...</option>
+                  <option>Referral Question</option>
+                  <option>Product Inquiry</option>
+                  <option>Partnership</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Your Message</label>
+                <textarea id="c-message" placeholder="Tell us how we can help..."></textarea>
+              </div>
+              <button class="gradient-btn" style="width:100%; justify-content:center;" onclick="submitForm()">
+                📨 Send Message
+              </button>
+            </div>
+            <div id="contact-success" style="display:none;" class="success-box">
+              <h4>✅ Message Sent!</h4>
+              <p style="color:var(--text-muted);">Thank you! We'll get back to you within 24 hours.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="glass contact-info-card">
+              <div class="contact-icon-wrap" style="background:rgba(99,102,241,0.15);">📧</div>
+              <div>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.2rem;">Email Us</p>
+                <p style="font-weight:700; font-size:0.95rem;">support@referralhub.com</p>
+              </div>
+            </div>
+            <div class="glass contact-info-card">
+              <div class="contact-icon-wrap" style="background:rgba(168,85,247,0.15);">💬</div>
+              <div>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.2rem;">Live Chat</p>
+                <p style="font-weight:700; font-size:0.95rem;">Available 9 AM – 6 PM</p>
+              </div>
+            </div>
+            <div class="glass contact-info-card">
+              <div class="contact-icon-wrap" style="background:rgba(244,63,94,0.15);">🌍</div>
+              <div>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.2rem;">Location</p>
+                <p style="font-weight:700; font-size:0.95rem;">Global / Remote</p>
+              </div>
+            </div>
+            <div class="glass contact-info-card">
+              <div class="contact-icon-wrap" style="background:rgba(16,185,129,0.15);">⚡</div>
+              <div>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.2rem;">Response Time</p>
+                <p style="font-weight:700; font-size:0.95rem;">Under 24 Hours</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== PRIVACY POLICY PAGE ===== -->
+  <div id="page-privacy" class="page">
+    <section class="section">
+      <div class="container" style="max-width:900px;">
+        <div style="text-align:center; margin-bottom:3rem;">
+          <span style="font-size:3rem; display:block; margin-bottom:1rem;">🛡️</span>
+          <h1 class="section-title">Privacy <span class="gradient-text">Policy</span></h1>
+          <p style="color:var(--text-muted);">Last updated: February 2025</p>
+        </div>
+        <div class="glass legal-content">
+          <h3>1. Information We Collect</h3>
+          <p>We only collect minimal information necessary to improve our service. This includes standard server log data (IP address, browser type, pages visited) and any information you voluntarily provide via our contact form such as your name and email address.</p>
+          <h3>2. How We Use Your Information</h3>
+          <p>Your data is used strictly for communication purposes and to analyze traffic patterns on our website. We use this data to improve the user experience and to respond to inquiries. We never sell or share your personal data with third parties for marketing purposes.</p>
+          <h3>3. Affiliate & External Links</h3>
+          <p>Our website contains affiliate links to external sites (Daraz, Honeygain, etc.). When you click these links, the merchant may place a cookie on your device. We are not responsible for the privacy practices of these third-party websites and encourage you to review their privacy policies.</p>
+          <h3>4. Data Security</h3>
+          <p>We implement industry-standard security measures to protect your information. All data is transmitted over HTTPS encryption. However, no method of transmission over the internet is 100% secure.</p>
+          <h3>5. Your Rights</h3>
+          <p>You have the right to request access to, correction of, or deletion of any personal data we hold about you. To exercise these rights, please contact us at support@referralhub.com.</p>
+          <h3>6. Contact Us</h3>
+          <p>If you have any questions about this Privacy Policy, please contact us at <strong style="color:var(--primary);">support@referralhub.com</strong>.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== COOKIE POLICY PAGE ===== -->
+  <div id="page-cookies" class="page">
+    <section class="section">
+      <div class="container" style="max-width:900px;">
+        <div style="text-align:center; margin-bottom:3rem;">
+          <span style="font-size:3rem; display:block; margin-bottom:1rem;">🍪</span>
+          <h1 class="section-title">Cookie <span class="gradient-text">Policy</span></h1>
+          <p style="color:var(--text-muted);">Last updated: February 2025</p>
+        </div>
+        <div class="glass legal-content">
+          <h3>What Are Cookies?</h3>
+          <p>Cookies are small text files stored on your computer or mobile device when you visit a website. They help websites remember your preferences and improve your browsing experience by storing useful information between sessions.</p>
+          <h3>How We Use Cookies</h3>
+          <p>We use essential cookies for basic site functionality and optional analytical cookies (such as those from Google Analytics) to understand how visitors interact with our site anonymously. This helps us improve content and user experience.</p>
+          <h3>Affiliate Tracking Cookies</h3>
+          <p>When you click on a referral link (e.g., Honeygain or Daraz), the merchant site may place a tracking cookie on your device. This cookie ensures we receive the appropriate commission for the referral — at no extra cost to you. These cookies are set by our affiliate partners, not by ReferralHub directly.</p>
+          <h3>Types of Cookies We Use</h3>
+          <p><strong style="color:var(--text-main);">Essential Cookies:</strong> Required for the website to function properly.</p>
+          <p style="margin-top:0.75rem;"><strong style="color:var(--text-main);">Analytical Cookies:</strong> Help us understand visitor behavior (e.g., Google Analytics).</p>
+          <p style="margin-top:0.75rem;"><strong style="color:var(--text-main);">Affiliate Cookies:</strong> Set by partner sites to track referral commissions.</p>
+          <h3>Managing Cookies</h3>
+          <p>You can choose to disable cookies through your browser settings. Note that disabling cookies may affect site functionality. Most browsers allow you to manage cookies in their Privacy or Security settings.</p>
+          <h3>Consent</h3>
+          <p>By continuing to use our website, you consent to our use of cookies in accordance with this Cookie Policy.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:1rem; cursor:default;">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">Referral<span class="logo-accent">Hub</span></span>
+        </div>
+        <p style="color:var(--text-muted); max-width:280px; font-size:0.9rem; line-height:1.7;">
+          Your ultimate source for high-paying referrals and handpicked tech deals. Make passive income the smart way.
+        </p>
+        <div class="social-links" style="margin-top:1.5rem;">
+          <a class="social-btn" href="#" title="Twitter">𝕏</a>
+          <a class="social-btn" href="#" title="Facebook">f</a>
+          <a class="social-btn" href="#" title="Telegram">✈</a>
+          <a class="social-btn" href="#" title="Instagram">◎</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="margin-bottom:1.25rem; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted);">Navigation</h4>
+        <ul class="footer-links">
+          <li onclick="showPage('home')">Home</li>
+          <li onclick="showPage('about')">About Us</li>
+          <li onclick="showPage('contact')">Contact</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom:1.25rem; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted);">Legal</h4>
+        <ul class="footer-links">
+          <li onclick="showPage('privacy')">Privacy Policy</li>
+          <li onclick="showPage('cookies')">Cookie Policy</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ReferralHub. All rights reserved. Built with ReferralHub</p>
+      <p style="color:var(--text-muted); font-size:0.8rem;">
+        This site contains affiliate links. We may earn a commission.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner" class="glass" style="display:none;">
+  <p>🍪 We use cookies to improve your experience and track referrals. <span onclick="showPage('cookies')" style="color:var(--primary); cursor:pointer; text-decoration:underline;">Learn more</span></p>
+  <button class="decline-btn" onclick="dismissCookies()">Decline</button>
+  <button class="accept-btn" onclick="acceptCookies()">Accept All</button>
+</div>
+
+<script>
+  // --- Page Navigation ---
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const navBtn = document.getElementById('nav-' + pageId);
+    if (navBtn) navBtn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Close mobile menu
+    document.getElementById('nav-links').classList.remove('open');
+  }
+
+  // --- Mobile Menu ---
+  function toggleMenu() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+
+  // --- Copy Promo Code ---
+  function copyCode() {
+    const code = 'WORKF3EAA6';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).then(() => {
+        const btn = document.querySelector('.copy-btn');
+        btn.textContent = '✅ Copied!';
+        btn.style.background = 'rgba(16,185,129,0.2)';
+        btn.style.borderColor = '#10b981';
+        btn.style.color = '#10b981';
+        setTimeout(() => {
+          btn.textContent = '📋 Copy';
+          btn.style.background = '';
+          btn.style.borderColor = '';
+          btn.style.color = '';
+        }, 2000);
+      });
+    } else {
+      // Fallback
+      const el = document.createElement('textarea');
+      el.value = code;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      alert('Copied: ' + code);
+    }
+  }
+
+  // --- Contact Form ---
+  function submitForm() {
+    const name = document.getElementById('c-name').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    const message = document.getElementById('c-message').value.trim();
+    if (!name || !email || !message) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    document.getElementById('contact-form-wrap').style.display = 'none';
+    document.getElementById('contact-success').style.display = 'block';
+  }
+
+  // --- Cookie Banner ---
+  function showCookieBanner() {
+    if (!localStorage.getItem('cookieConsent')) {
+      setTimeout(() => {
+        document.getElementById('cookie-banner').style.display = 'flex';
+      }, 1500);
+    }
+  }
+  function acceptCookies() {
+    localStorage.setItem('cookieConsent', 'accepted');
+    document.getElementById('cookie-banner').style.display = 'none';
+  }
+  function dismissCookies() {
+    localStorage.setItem('cookieConsent', 'declined');
+    document.getElementById('cookie-banner').style.display = 'none';
+  }
+
+  showCookieBanner();
+</script>
+</body>
+</html>
